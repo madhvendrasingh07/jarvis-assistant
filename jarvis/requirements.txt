@@ -1,0 +1,11 @@
+vosk==0.3.45
+sounddevice==0.5.6
+edge-tts==7.4.2
+miniaudio==1.73
+pyttsx3==2.99
+anthropic==2.20.0
+openai==3.68.0
+google-genai==3.9.0
+PySide6-Essentials==6.12.1
+pillow==13.0.0
+psutil==7.2.2

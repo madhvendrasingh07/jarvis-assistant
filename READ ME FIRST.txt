@@ -1,0 +1,577 @@
+JARVIS - your laptop assistant (Windows 10 or 11)
+=================================================
+
+INSTALL (about 5 to 10 minutes, internet on)
+  1. Right-click the zip file > "Extract All" > Extract.
+  2. In the new folder, double-click "Install Jarvis".
+     If Windows says "Windows protected your PC":
+     click "More info", then "Run anyway".
+  3. Wait until it says "All done". Jarvis starts by itself.
+  Already have the old Jarvis? Just do the same steps. Your settings
+  and key are kept, and the new options are added to them.
+
+You'll see a round blue icon near the clock (bottom right; it may be
+under the little ^ arrow). Jarvis is now quietly waiting.
+It starts on its own every time you sign in to Windows.
+
+
+HOW IT WORKS
+  Jarvis stays completely quiet until you say:
+      "Hey Jarvis!"
+  ("Hey Jarvis, wake up!" and "Okay Jarvis" work too. You can also say
+  it all in one go, like "Hey Jarvis, open Chrome": he wakes up and
+  does it.)
+  Or, for the royal welcome:
+      "Wake up, daddy is home, Jarvis!"
+  which does the same, and Jarvis first sings "All hail to King
+  Kabir, sir!" over a short brass fanfare. (It's a chanted tune made
+  from Jarvis's speaking voice, so it sounds like a proud chant rather
+  than a trained singer. Change the words with "song_words".)
+  Then a full-screen start-up show plays for about 7 seconds, like
+  the birth of a universe: code pours down the screen while rings
+  turn and the systems load, then everything is pulled into one
+  bright point and BLASTS outward with a flash, shock waves and a deep
+  boom. Out of the blast, stars light up, glowing clouds of gas spread
+  and a spiral galaxy swirls into shape, then glides into its place on
+  the screen and stays there as Jarvis. Then Jarvis greets you. It opens nothing by itself: it only does what
+  you ask. While the galaxy is showing, just talk. No need to say
+  "Jarvis" first. The galaxy turns slowly while it listens, spins
+  faster while it thinks, and its centre flares with Jarvis's voice
+  when it speaks. If an answer takes more than a moment, Jarvis says
+  "Okay, sure, sir!" or "Right away, my lord!" straight away, then
+  answers. It talks like a person: it may ask you a short question
+  back, and you just answer. Jarvis treats you like royalty and calls
+  you "sir" or "my lord" (set "address_me_as_lord" to false for just
+  "sir").
+
+  INTERRUPT HIM ANY TIME: start talking while Jarvis speaks and he
+  stops at once and listens. While you talk for a while he says a
+  quiet "Mm hmm" so you know he's following.
+  - This works best with earphones or a headset. With the laptop's
+    own speakers, the microphone also hears Jarvis, so speak up a
+    little, or say "Jarvis, stop" or "wait".
+  - If he stops when you didn't speak, set "interrupt_sensitivity" to
+    "low". If he doesn't stop easily, set it to "high". To switch it
+    off, set "let_me_interrupt" to false.
+
+NEW IN V17: HE HEARS YOU PROPERLY
+  - Sharper hearing. After "Hey Jarvis", every sentence you say is
+    heard a second time by Whisper, a far more accurate speech model
+    that runs on the laptop itself (no internet, nothing recorded or
+    sent anywhere). The installer downloads it once (about 480 MB).
+    If it can't, Jarvis simply keeps his old hearing.
+  - He lets you finish. A short breath mid-sentence no longer cuts you
+    off, and if you stop on a word like "the" or "my" ("What is
+    the..."), he waits a moment longer for the rest.
+  - No more "Okay, sure, sir" and then silence. His own voice coming
+    back through the speakers used to count as you cutting in, so he
+    dropped the answer. Now he knows his own words and answers.
+  - Ask "Jarvis, who created you?" (or "who developed you", "who is
+    your creator") and he proudly names you. It works with no internet.
+    To change his words, edit "made_by_line" in the settings.
+  - No more "I'm offline" while the internet works. He now checks
+    several places at once, so one slow reply doesn't fool him.
+  - If the sharper hearing isn't working, he installs it himself in the
+    background when he wakes up (at most twice a day) and tells you
+    when it's ready. You can also say "Jarvis, fix your hearing", or
+    right-click his icon and pick "Fix Jarvis's hearing". The log
+    says "Hearing: SHARP" or "Hearing: BASIC" at each start, and the
+    installer ends with "SHARPER HEARING: ON" or "NOT WORKING" and why.
+  - He doesn't guess. If he isn't sure what you said, he says "Sorry,
+    sir, I didn't quite catch that" instead of answering something you
+    never asked.
+  - One question at a time. If you ask something new while he's still
+    thinking, the old answer is dropped and he answers the new one.
+  - "Hey Jarvis, what's the time?" in one go works even while he's
+    asleep.
+  - Words you can use while he talks or thinks:
+      "Stop" / "Wait" / "Be quiet" / "Listen to me"
+                     he stops at once and listens. Nothing more.
+      "Cancel that"  drops the request.
+      "Continue"     he carries on from where you stopped him.
+    When you cut in, he hears your words, not his own voice from the
+    speakers.
+  - If the microphone is unplugged or Windows switches it, he opens it
+    again by himself.
+
+  Settings for hearing (Jarvis Settings on the desktop):
+    "speech_engine": "whisper" (sharper) or "vosk" (the old hearing).
+    "whisper_model": "small" (best), "base" (faster on an old laptop).
+    "ask_again_below": 0.5. Higher = asks you to repeat more often,
+       lower = guesses more often.
+    "wake_sensitivity": "low" if he wakes up by himself, "high" if he
+       misses "Hey Jarvis".
+    "microphone": empty for the normal one, or part of its name, like
+       "Headset".
+
+  TRY THESE after installing, and tell me what he heard:
+    1. "Hey Jarvis" ... "What is the weather in Delhi today?"
+    2. "Hey Jarvis, what's the time?" (in one go, while he's asleep)
+    3. "Tell me about the ... history of the Taj Mahal" (with a pause)
+    4. Ask a long question, then while he answers say "Stop", then
+       "Continue".
+    5. Ask a long question, and while he's still thinking ask a
+       different one. Only the second should be answered.
+    6. Say something unclear or mumble: he should ask you to repeat.
+  What he heard is written in the log: right-click the Jarvis icon >
+  "What Jarvis heard (log)", and look for lines starting "REQUEST #".
+
+  GOING BACK TO V16: if V17 misbehaves, unzip the V16 zip you had
+  before and double-click its "Install Jarvis". Your settings and key
+  are kept either way.
+
+CLEARER HEARING
+  - While asleep, Jarvis listens only for the two wake phrases, so
+    he catches them far more reliably and isn't fooled by other words.
+  - A quiet microphone is turned up smoothly when needed ("mic_boost").
+  - He waits a little longer (1 second) before deciding you've
+    finished, so he doesn't cut you off.
+  - Speak normally, at arm's length from the laptop. If he still
+    misses words: Windows Settings > System > Sound > your microphone
+    > raise "Input volume" to about 80 to 100.
+
+  Ask ANYTHING (needs an AI key, see below):
+    "Who won yesterday's match?"   "Explain black holes simply"
+    "Write me a caption for my reel"   "What's the weather in Delhi?"
+
+FIRST TIME: JARVIS LEARNS YOUR VOICE
+  The first time you wake Jarvis, it asks you to
+  repeat 5 short sentences. After that it answers only your voice
+  and ignores other people, the TV and videos.
+  - It works best in the room where you usually use the laptop.
+  - Very short words ("next", "pause") can't be checked on their own,
+    so Jarvis accepts them only while it's already awake.
+  - If it ignores you, say "learn my voice" (or right-click the blue
+    icon > "Teach Jarvis my voice") and repeat the sentences again.
+    Or set "voice_match_strictness" to "relaxed".
+  - To let anyone use it, set "only_my_voice" to false.
+
+WHAT YOU DID LAST TIME
+  When you wake Jarvis after starting the PC, it tells you which apps
+  you had open last time (and, for browsers and CapCut, the window
+  titles) and the last thing you asked it.
+  Jarvis checks your open windows once a minute and keeps only the
+  latest list, plus your last 5 requests. Private or incognito windows
+  are skipped. This stays on your laptop in the Jarvis folder; nothing
+  is sent anywhere.
+  Ask "what was I doing last time?" to hear it again, or say
+  "forget my last session" to delete it. To switch it off, set
+  "remember_last_session" to false.
+
+  Built-in commands (work even without a key):
+    "Open Chrome"            (any app on the laptop: see EVERY APP below)
+    "Play Believer on Spotify"  plays the song in the Spotify app
+    "Play lo-fi beats"       opens it on YouTube
+    "Search for CapCut transitions"
+    "Volume up" / "volume down" / "mute" / "next song" / "pause"
+    "Take a screenshot"      saved in Pictures > Jarvis screenshots
+    "How's the battery?"     "What time is it?"
+    "Lock the laptop"
+    "Shut down the laptop"   (it asks you to say yes first)
+
+  QUESTIONS GO TO THE AI, THEN GOOGLE
+  Every question ("Who is the PM of India?", "What is 2545 into 34
+  by 5?", "Write me a poem") is answered by the AI. If the AI can't
+  answer, or the question needs live news or scores it doesn't have,
+  Jarvis asks "Shall I open Google for that?" and, if you say yes,
+  opens the Google results on your screen.
+  - Google's live search INSIDE the AI answer isn't free: Google
+    doesn't include it on Gemini's free plan (checked Dec 2026). With
+    a paid ChatGPT or Claude key, Jarvis searches the web by itself.
+  - A few things don't need the AI, because the exact answer is on
+    your laptop or a free live weather service:
+    "What time is it?"  "What's the date?"
+    "What's the weather?"  "Will it rain tomorrow?"  "Weather in Mumbai"
+    "What is my name?"  "My name is ..."   "My city is ..."
+    Sums are also worked out on the laptop when the AI is busy.
+  - To go back to the old way (laptop answers and Wikipedia first),
+    set "ai_answers_everything" to false.
+
+  To send Jarvis back to sleep, say "Go to sleep", "That's all" or
+  "Goodbye". It also goes to sleep by itself after 3 quiet minutes.
+  Then it ignores everything until the wake-up phrase again.
+
+
+SPOTIFY: "PLAY <SONG> ON SPOTIFY"
+  Say it any of these ways:
+    "Play Believer on Spotify"     "Play Kesariya by Arijit Singh on Spotify"
+    "On Spotify, play Shape of You" "Open Spotify and play Perfect"
+    "Play music on Spotify"         (just starts Spotify playing)
+  Jarvis opens the song in the Spotify app and it starts playing. He
+  watches Spotify's window to be sure it started, then says
+  "Playing Believer by Imagine Dragons on Spotify, sir."
+  - The first time you ask for a song, Jarvis looks up its Spotify
+    link on the web (a second or two, no account or key needed).
+    After that the song is remembered on your laptop, so it starts at
+    once, even with no internet for the lookup.
+  - Want a plain "Play Believer" to use Spotify instead of YouTube?
+    Set "play_music_on" to "spotify" in Jarvis Settings.
+  - If he says it's open but hasn't started, press Spotify's green
+    play button once. If he can't find the song, Spotify opens on its
+    search for your words: tap the top song.
+  - Spotify itself needs the internet to stream, unless you have
+    Spotify Premium with the song downloaded.
+
+EVERY APP ON YOUR LAPTOP
+  Each time Jarvis starts, he lists every app on the laptop (Start
+  menu programs, Microsoft Store apps, other installed programs and
+  Steam games) and adds them to "apps" in Jarvis Settings. So
+  "Open Premiere Pro", "Open OBS", "Open Valorant" or any app works.
+  This all happens on the laptop, with no internet.
+  - Say "find my apps" after installing something new, or right-click
+    the blue icon and choose "Find all my apps again".
+  - You can say part of the name: "Open Word" opens Microsoft Word.
+  - Rename one to say it your way: in Jarvis Settings change the name
+    before the colon, for example "premiere": "C:\\...". Your own
+    entries are never changed or removed.
+
+WORKING OFFLINE, AND FAST
+  Hearing you is done on the laptop (no internet). So are all the
+  commands: opening apps and folders, songs played before on Spotify,
+  volume, typing, the time, the date and sums.
+  - Only AI questions, the weather, a song's first lookup and the
+    British voice use the internet. With no internet, Jarvis tells you
+    at once instead of making you wait.
+  - The British voice keeps every short line on the laptop after
+    saying it once, so everyday replies are instant. If a new line
+    would take longer than 2.5 seconds online, or there's no
+    internet, the Windows voice says it right away.
+  - For the fastest replies of all, set "windows_voice_only" to true
+    (the Windows voice is plainer). To give the online voice more
+    time, raise "online_voice_wait_seconds".
+
+
+CONTROL YOUR LAPTOP (no key needed)
+  Folders:
+    "Open my downloads folder"   "Open documents"   "Open D drive"
+    "Open the podcast clips folder"   (it looks through your
+                                       Desktop, Documents, Downloads,
+                                       Pictures, Videos and Music)
+    "Create a folder called Reels on the desktop"
+  Apps: "Open WhatsApp", "Open CapCut" ... any app in your Start menu.
+  Keys and typing, in whatever window is in front:
+    "Type hello everyone"        "Press enter"   "Press tab 3 times"
+    "Select all"  "Copy"  "Paste"  "Undo"  "Save"
+    "New tab"  "Close tab"  "Refresh"  "Scroll down"  "Scroll up"
+    "Minimise"  "Maximise"  "Show desktop"  "Switch window"
+    "Open task manager"  "Snipping tool"
+
+  WhatsApp messages:
+    "Open WhatsApp and send a text to Rahul"
+    "Send a WhatsApp message to Rahul"
+    "Text Mom saying I'll be late"
+  Jarvis opens WhatsApp, finds the chat, asks what to type, types it,
+  then asks "Shall I send it?". It sends only when you say yes. Look
+  at the chat name on the screen before you say yes. Say "no" and it
+  stays typed but unsent.
+  This needs the WhatsApp desktop app from the Microsoft Store,
+  signed in on this laptop. WhatsApp in a browser doesn't work for
+  this. Only your voice can say yes.
+
+  What it can't do: Jarvis does the commands above, not any task you
+  can think of. It can't click buttons inside apps or do long chains
+  of steps in other apps, and it reads the screen only to watch Claude
+  for you (see below). It never acts on something a web page or an AI
+  answer says. When something isn't possible, it says what it can do
+  instead.
+
+
+LAPTOP HEALTH SCAN (what makes it slow, laggy or choppy)
+  The first time you wake Jarvis each day, it scans the whole laptop
+  while a scanning screen shows what it's looking at: a radar sweep,
+  every folder as it goes by, and counters for files, folders, apps,
+  games and start-up apps. It takes under a minute, and you can keep
+  talking to Jarvis while it runs. It looks at:
+    - your folders and files: big files untouched for 6 months or
+      more, and old installers left in Downloads
+    - installed apps and games, and apps you haven't opened in 90 days
+    - apps that start by themselves with Windows
+    - temporary files, browser cache and the Recycle Bin
+    - Microsoft Defender (the antivirus built into Windows): is it on,
+      and when was the last virus scan
+    - memory, free disk space, the power plan and Game Mode
+  Then it tells you what it found, biggest first, and offers fixes one
+  at a time. NOTHING is deleted, uninstalled or changed unless you say
+  yes to that one item (or press its button in the report window).
+  Removing an app always uses the app's own uninstaller, which asks you
+  too. Hidden Windows system files are never touched.
+
+  What to say:
+    "Scan my laptop"   "Why is my laptop so slow?"   "Boost my FPS"
+    "Show the scan report"   "Fix it" (the fix Jarvis just offered)
+    "Run a virus scan"   "Clean the temp files"   "Empty the recycle bin"
+    "Switch to high performance mode"
+  Or right-click the blue icon > "Scan my laptop".
+  Set "scan_on_wake" to "always", "daily" (the default) or "off".
+  For higher FPS: the scan's fixes plus plugging in the charger, using
+  High performance, turning on Game Mode and closing heavy apps (the
+  report names what's using the memory) help most.
+
+
+JARVIS LOOKS AFTER CLAUDE WHILE YOU'RE AWAY
+  Say: "Jarvis, look after the work I'm doing on Claude, I'll be right
+  back." Jarvis watches the Claude window (the Claude app or claude.ai
+  in your browser). When Claude stops writing and waits, and you
+  haven't touched the laptop for a minute, Jarvis:
+    1. rings your phone (Telegram call): "Claude has stopped. It has
+       finished, or it is waiting for your answer."
+    2. sends a picture of the Claude window to the ntfy app, with
+       buttons "Yes" and "Continue" and "Type a reply".
+    3. types your answer into Claude and presses Enter, then sends
+       you a new picture so you can see it went in.
+  Say "I'm back" or "stop watching Claude" to end it.
+  Good to know:
+  - Keep the laptop unlocked and the Claude window open (it can be
+    behind other windows, but not minimised). Jarvis keeps the screen
+    awake while it watches.
+  - You answer with the ntfy buttons or its reply page, not by talking
+    on the call: a CallMeBot call can only speak to you.
+  - Jarvis can't tell "finished" from "waiting for you", so it calls
+    either way. Change how long Claude must be still before it counts
+    with "claude_quiet_seconds" (25), and how long you must be away
+    with "claude_away_seconds" (60).
+
+
+JARVIS CALLS YOUR PHONE (free)
+  Jarvis can ring your phone when a job on the laptop is done, for
+  example when a Premiere Pro export finishes and you've gone out.
+  The call greets you and says what's done: "Good evening, sir. This
+  is Jarvis. Your export, wedding reel, is complete."
+
+  Set it up once (about 2 minutes):
+    1. Right-click the blue Jarvis icon near the clock > "Set up phone
+       calls".
+    2. Install Telegram on your phone and sign in, if it isn't already.
+    3. Click "Allow on the web", sign in with Telegram on CallMeBot's
+       page and allow it. This is what lets CallMeBot CALL you: a
+       /start in the Telegram bot is often only enough for texts.
+    4. In Telegram on your phone: Settings > Privacy and Security >
+       Calls > set "Who can call me" to Everybody (or add CallMeBot
+       under "Always allow"). Otherwise Telegram blocks the call.
+    5. Type your Telegram username in the window ON THE LAPTOP (it
+       starts with @; Telegram > Settings shows it, or tap Username
+       to make one) and click "Save and test call". Your phone should
+       ring. If it doesn't, the window now shows CallMeBot's own reply
+       and what to change, and Jarvis says it out loud too.
+    Also, if you like: install the free ntfy app on your phone, tap +
+    and type the topic name the window shows. You then also get a
+    loud alert, in case you miss the call.
+
+  What to say:
+    "Call me when the export is done"   rings your phone when it ends
+    "Tell me when the export is done"   says it on the laptop, and
+                                        calls only if you're away
+    "Call me when Blender is done"      any app that works hard and
+                                        then stops, like a 3D render
+    "Call me in 20 minutes to check the oven"
+    "Test the phone call"     "Cancel the call"
+
+  Even if you say nothing, Jarvis notices when an export finishes while
+  an editing app is open (Premiere Pro, Media Encoder, After Effects,
+  CapCut, DaVinci Resolve, Filmora and others). It says so on the
+  laptop. If you don't touch the keyboard or mouse for 2 minutes after
+  that, it calls your phone.
+
+  Good to know:
+  - The call is a Telegram voice call from CallMeBot, a free outside
+    service, so the message text and your Telegram username go to it.
+    It's not a normal phone call, and on iPhones the voice sometimes
+    doesn't play; the ntfy alert is the backup.
+  - For Claude, say "look after my work on Claude" (see above).
+    ChatGPT and Gemini: their own phone apps notify you when a reply
+    is ready.
+  - The laptop has to stay on, awake and online. Set Windows to not
+    sleep while plugged in (Settings > System > Power).
+
+
+THE AI KEY (so Jarvis can answer anything)
+  Jarvis can't use your ChatGPT app subscription or the Claude Duet
+  app's voice. Those don't let other programs use them. Instead you
+  give Jarvis its own key, and pay a small amount per question from
+  credit you add in advance (Gemini also has a free option). Pick ONE:
+
+  A) Claude (Anthropic) - the default
+     1. Go to console.anthropic.com and make an account.
+     2. Billing > Buy credits (for example 5 US dollars).
+     3. API keys > Create key. Copy it (starts with sk-ant-).
+     Roughly 1 US cent per normal question, up to about 5 cents when
+     Jarvis searches the web (news, weather, scores).
+
+  B) ChatGPT (OpenAI) - cheaper
+     1. Go to platform.openai.com and make an account. This is
+        separate from a ChatGPT Plus subscription.
+     2. Settings > Billing > add credit (for example 5 US dollars).
+     3. API keys > Create new secret key. Copy it (starts with sk-).
+     Usually under 1 cent per question, a bit more with web search.
+
+  C) Gemini (Google AI Studio) - has a free tier
+     1. Go to aistudio.google.com and sign in with your Google account.
+     2. Open "Get API key" and create a key. Copy it. New keys start with
+        AQ. (older ones with AIza). Both work.
+     Free to use within Google's daily limits, with no card needed.
+     On the free tier Google may use your questions to improve its
+     products, and Jarvis can't search the web for live news or
+     scores (it still answers everything else). Weather comes from
+     a free weather service instead, so that still works.
+     Google allows a few free questions a minute and a set number a
+     day. Jarvis switches between Google's free models by itself, and
+     offers to open Google on screen while the AI is resting.
+
+  Then add the key to Jarvis. The easy way, no file editing:
+     1. Double-click "Jarvis AI key" on your desktop
+        (or right-click the blue icon > "Paste AI key...").
+     2. Paste the key in the box (Ctrl+V) and click "Save and test".
+     3. It says "Key works", or tells you what's wrong (for example
+        a key copied only partly, or no credit on the account).
+     Jarvis works out by itself whether it's a ChatGPT, Claude or
+     Gemini key, and switches to that AI.
+
+  If that window won't open: right-click the blue icon > "Open the key
+  text file", paste the key on the empty line, press Ctrl+S and close
+  it. Jarvis picks it up within a few seconds, says whether it works,
+  and empties the file again.
+  (The file is also at %LOCALAPPDATA%\Jarvis\Paste your key here.txt )
+
+  You don't need to edit "Jarvis Settings" for the key any more.
+  Keep the key private, like a password. Credit you buy can't be
+  refunded and runs out over time (Anthropic's expires after a year).
+  Optional: put your city in "your_city" for better weather answers.
+
+
+CHANGE THINGS
+  Double-click "Jarvis Settings" on the desktop, edit, press Ctrl+S.
+    "home_routine_greeting" what Jarvis says when you wake it
+    "apps"                 extra names you can say after "open"
+                           (any app in your Start menu works anyway)
+    "call_me"              what Jarvis calls you (default: sir)
+    "also_call_me"         his other way to address you (default:
+                           my lord). "address_me_as_lord": false for
+                           just "sir"
+    "wake_phrase"          default "hey jarvis"
+    "song_phrase"          default "wake up daddy is home jarvis"
+    "song_words"           what he sings (default: All hail to King
+                           Kabir, sir!). "song_fanfare": false for no
+                           trumpets
+    "wake_word_focus"      false makes Jarvis listen to everything while
+                           asleep (only if the wake phrases stop working)
+    "mic_boost"            "auto" (default), "off", or a number like 2
+    "let_me_interrupt"     false stops Jarvis listening while he talks
+    "interrupt_sensitivity"  "low", "normal" (default) or "high"
+    "listening_sounds"     false stops the quiet "Mm hmm"
+    "ai_answers_everything"  false: laptop answers and Wikipedia first
+    "go_back_to_sleep_after_minutes"   default 3
+    "show_orb"             true or false (the galaxy)
+    "orb_style"            "galaxy" (default) or "orb" for the old
+                           blue energy ball
+    "orb_size"             default 460 (bigger number, bigger galaxy)
+    "orb_position"         "center", "bottom-right", "top-right" or
+                           "bottom-left"
+    "voice"                try "en-GB-ThomasNeural" for a different
+                           British voice
+    "boot_animation"       true or false (the start-up show)
+    "boot_sound"           true or false
+    "boot_seconds"         how long the show lasts, 2 to 12 (default 7)
+    "quick_reply"          false stops "Okay, sure, sir!"
+    "end_of_speech_pause"  seconds of silence before Jarvis decides
+                           you've finished talking. Default 0.8.
+                           Make it 1.0 if it cuts you off.
+    "whatsapp_contacts"    names Jarvis mishears, like
+                           {"rahul": "Rahul Sharma", "mom": "Mummy"}
+                           (what you say : the chat name in WhatsApp)
+    "watch_exports"        false stops Jarvis noticing exports by itself
+    "call_when_away_minutes"   default 2 (see JARVIS CALLS YOUR PHONE)
+    "export_folders"       extra folders where you save exports, like
+                           ["D:\\Exports"] (Jarvis usually finds them anyway)
+    "whatsapp_open_chat_keys"  keys pressed to open the found chat.
+                           Default "down enter". Try "enter" if
+                           Jarvis opens the wrong chat.
+  Keep the quote marks and commas as they are. Jarvis fixes small
+  slips by itself (a missing comma or quote mark). If it can't, it
+  tells you which line has the mistake and uses its normal settings
+  until it's fixed. Running "Install Jarvis" again also repairs it.
+  (Galaxy and orb changes show after you quit and restart Jarvis.)
+
+
+IF SOMETHING'S OFF
+  - Jarvis doesn't wake up: right-click the blue icon > "What Jarvis
+    heard" to see what it understood, and lines like "voice match
+    0.48 (needs 0.55)". Say "Hey Jarvis!" clearly, as one quick
+    phrase, or teach it your voice again. Check the microphone's
+    "Input volume" in Windows Sound settings. You can also right-click
+    the icon > "Talk to Jarvis".
+  - Jarvis wakes up when a video or someone else says "Hey Jarvis":
+    a short phrase is easier to hear by mistake. Keep "only_my_voice"
+    true and teach him your voice (right-click the icon > "Teach Jarvis
+    my voice") so he ignores other voices, or set "wake_phrase" to "hey jarvis wake up"
+    for a longer phrase that is harder to trigger.
+  - The start-up show is slow or jerky: set "boot_seconds" to 5, or
+    "boot_animation" to false to skip it.
+  - Jarvis keeps stopping mid-answer though nobody spoke: set
+    "interrupt_sensitivity" to "low", or use earphones.
+  - The song sounds plain or Jarvis speaks it instead: the sung voice
+    needs the internet. Offline he plays the fanfare and says the line.
+  - "Open Spotify" or a song opens the website instead of the app: the
+    Spotify app isn't installed. Get it from the Microsoft Store, and
+    Jarvis uses the app from then on.
+  - "I couldn't find <app> on this laptop": say "find my apps", then
+    try again. If it still isn't found, add it under "apps" in Jarvis
+    Settings with the full path to its .exe file.
+  - "I need a ChatGPT, Claude or Gemini key": see THE AI KEY above.
+  - "There's a typing mistake on line ...": open Jarvis Settings and
+    look at that line, or just run "Install Jarvis" again. Your key
+    is kept either way.
+  - "Google's free Gemini servers are busy": the free Gemini models
+    get very busy at times. Jarvis already tries the other free
+    models by itself. Wait a few minutes and try again.
+  - "Google allows only a few free questions a minute": wait one
+    minute and ask again.
+  - "I've used up today's free Gemini questions": the free daily
+    limit comes back at about 1:30 PM India time (12:30 PM from
+    March to early November). Until then Jarvis still does sums,
+    weather and the time, and offers to open Google for questions. Jarvis says this once
+    each time you wake it, not after every question.
+  - Answers feel slow: AI answers come from Google's free servers
+    over your internet, so they usually take 1 to 4 seconds and more
+    when Google is busy. Maths, time, date, weather and built-in
+    commands are faster. A Claude or ChatGPT key is often quicker.
+  - Jarvis cuts you off mid-sentence: set "end_of_speech_pause" to
+    1.0 in Jarvis Settings.
+  - WhatsApp: "I can't find the WhatsApp app": install WhatsApp from
+    the Microsoft Store and sign in. If Jarvis picks the wrong chat,
+    add the name to "whatsapp_contacts", or say no and send it
+    yourself. If it says to click on WhatsApp, click its window
+    once and ask again.
+  - My phone doesn't ring: say "test the phone call" or use "Set up
+    phone calls" > "Save and test call". Jarvis now tells you exactly
+    what CallMeBot answered (it's also in the log, right-click >
+    "What Jarvis heard"). The usual fixes:
+      * "not authorized" or "not received": click "Allow on the web"
+        in Set up phone calls, sign in with Telegram there and allow
+        CallMeBot. Wait two minutes, then test ONCE.
+      * "too many requests": CallMeBot was asked too often. Wait ten
+        minutes and test once. Jarvis now leaves at least a minute
+        between calls by itself, and ten after this message.
+      * "privacy" or "calls disabled": Telegram > Settings > Privacy
+        and Security > Calls > Everybody.
+      * "not found": you have no Telegram username yet, or it's typed
+        wrong. Make one in Telegram > Settings > Username.
+    The username must be typed in the Set up phone calls window on
+    the laptop; telling it to Claude in chat doesn't reach Jarvis.
+  - Jarvis says an export finished when it didn't: set
+    "watch_exports" to false and just say "call me when the export is
+    done" when you need it.
+  - The start-up show doesn't appear: check "boot_animation" is true.
+  - "My key doesn't seem to work": copy the key again, whole, with
+    no spaces. "Out of credit": add credit on the same website.
+  - No sound: check the laptop volume. Without internet Jarvis uses
+    the plain Windows voice, and can only do built-in commands.
+  - "No microphone" message: Windows Settings > Privacy & security >
+    Microphone > turn on "Let desktop apps access your microphone".
+  - Stop Jarvis: right-click the blue icon > Quit Jarvis.
+    Start it again: double-click "Jarvis" on the desktop.
+  - Remove it: double-click "Uninstall Jarvis" in this folder. This
+    also deletes your voice sample and last-session list.
+
+Note: no voice command can switch on a laptop that is fully off.
+Jarvis listens while the laptop is on (or after you open the lid
+and sign in).

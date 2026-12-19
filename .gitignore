@@ -1,0 +1,20 @@
+# Your own settings and keys: never commit these
+settings.json
+*.key
+.env
+
+# Personal data Jarvis keeps on your laptop
+voiceprint.json
+songs.json
+last_session.json
+whisper_status.json
+*.log
+logs/
+
+# Caches and models
+__pycache__/
+*.pyc
+.pytest_cache/
+voice_cache/
+models/
+vosk-model*/
